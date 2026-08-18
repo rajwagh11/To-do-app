@@ -1,5 +1,7 @@
 # To-Do Application
 
+**🚀 Live Deployment:** [https://to-do-app-topaz-pi.vercel.app/](https://to-do-app-topaz-pi.vercel.app/)
+
 A full-stack task management application built with React and Node.js, featuring user authentication, task organization, email notifications, and a modern, responsive UI.
 
 ## Developer

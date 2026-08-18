@@ -26,7 +26,7 @@ const ContactSection = () => {
         message: '',
       });
     } catch (error) {
-      console.error(error.response.data);
+      console.error(error.response?.data || error.message);
       alert('Error sending message.');
     }
   };
