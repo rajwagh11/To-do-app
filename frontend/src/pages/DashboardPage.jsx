@@ -23,7 +23,11 @@ function DashboardPage() {
   const handleQuickAddTask = async (taskData) => {
     try {
       const response = await taskService.createTask(
-        { ...taskData, description: taskData.description || "" },
+        { 
+          ...taskData, 
+          description: taskData.description || "",
+          completed: currentView === "completed"
+        },
         user.token
       );
       setAllTasks((prevAllTasks) => [...prevAllTasks, response]);

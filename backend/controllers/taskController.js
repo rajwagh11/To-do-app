@@ -66,7 +66,7 @@ const getTaskById = async (req, res) => {
 };
 
 const createTask = async (req, res) => {
-  const { title, description, dueDate, priority } = req.body;
+  const { title, description, dueDate, priority, completed } = req.body;
   
   
 
@@ -80,6 +80,7 @@ const createTask = async (req, res) => {
       description,
       dueDate,
       priority,
+      completed: completed !== undefined ? completed : false,
       user: req.user._id,
     });
 
