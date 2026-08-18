@@ -22,7 +22,21 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors({
-  origin: process.env.FRONTEND_URL
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like Postman or curl)
+    if (!origin) return callback(null, true);
+    
+    // Allow the main frontend URL, any Vercel preview domain, or localhost
+    if (
+      origin === process.env.FRONTEND_URL || 
+      origin.endsWith('.vercel.app') || 
+      origin.startsWith('http://localhost:')
+    ) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
 }));
 app.use(express.json());
 app.use(limiter);
