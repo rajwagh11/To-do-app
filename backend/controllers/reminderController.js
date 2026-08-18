@@ -1,5 +1,5 @@
 const Task = require('../models/Task');
-const Reminder = require('../models/Reminder');
+const Reminder = require('../models/reminder');
 const { sendEmail } = require('../utils/emailService');
 
 const scheduleReminder = async (task, user) => {
