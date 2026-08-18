@@ -1,6 +1,6 @@
 const Task = require('../models/Task');
 const { scheduleReminder } = require('../controllers/reminderController');
-const Reminder = require('../models/reminder');
+const Reminder = require('../models/Reminder');
 
 const getTasks = async (req, res) => {
   try {
